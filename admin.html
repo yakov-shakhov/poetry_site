@@ -254,10 +254,10 @@
             <div class="amuted" id="authorPhotoCap" hidden style="margin-top:4px"></div>
             <label>Ссылка VK</label>
             <input type="text" name="vk">
-            <label>Ссылка Telegram</label>
+            <label>Ссылка Telegram-канала</label>
             <input type="text" name="telegram">
-            <label>E-mail</label>
-            <input type="text" name="email">
+            <label>Ссылка Max-канала</label>
+            <input type="text" name="max">
             <div class="arow">
               <button type="submit" class="btn">Сохранить</button>
             </div>
@@ -1220,7 +1220,7 @@
       f.elements.bio.value = author.bio || "";
       f.elements.vk.value = (author.links || {}).vk || "";
       f.elements.telegram.value = (author.links || {}).telegram || "";
-      f.elements.email.value = (author.links || {}).email || "";
+      f.elements.max.value = (author.links || {}).max || "";
       showAuthorPhoto(author.photo || "assets/photo.png", "Текущее фото — останется, если не выбрать новое.");
       snapForm(f);
     }
@@ -1254,7 +1254,7 @@
         links: {
           vk: f.elements.vk.value.trim(),
           telegram: f.elements.telegram.value.trim(),
-          email: f.elements.email.value.trim()
+          max: f.elements.max.value.trim()
         }
       };
       status("Сохраняю…");

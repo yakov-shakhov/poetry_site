@@ -621,9 +621,9 @@ footer.site {
   aside .role { grid-area: role; margin: 0; }
   aside .bio { grid-area: bio; margin: 12px 0 0; font-size: 15px; }
   .btns { grid-area: btns; margin-top: 12px; }
-  /* порядок: VK, Telegram, почта, «Случайный стих» — последняя в ряду из четырёх */
+  /* порядок: VK, Telegram, Max, «Случайный стих» — последняя в ряду из четырёх */
   .btns .btn.random { order: 5; }
-  /* «Случайный стих» без кубика — помещается в одну строку с VK/TG/почтой */
+  /* «Случайный стих» без кубика — помещается в одну строку с VK/TG/Max */
   .btn.random svg { display: none; }
   /* суффикс « лирика» у чипсов: прячем у всех, кроме первой рубрики */
   .chips a .sx { display: none; }
