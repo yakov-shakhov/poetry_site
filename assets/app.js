@@ -227,6 +227,12 @@
   }
 
   /* ── Главная: портрет + поток карточек ───────────────── */
+  /* Иконки каналов (инлайн-SVG) — общие для кнопок портретной колонки и подвала. */
+  var VK_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M23.45 5.948c.166-.546 0-.948-.795-.948H20.03c-.668 0-.976.347-1.143.73c0 0-1.335 3.196-3.226 5.272c-.612.602-.89.793-1.224.793c-.167 0-.418-.191-.418-.738V5.948c0-.656-.184-.948-.74-.948H9.151c-.417 0-.668.304-.668.593c0 .621.946.765 1.043 2.513v3.798c0 .833-.153.984-.487.984c-.89 0-3.055-3.211-4.34-6.885C4.45 5.288 4.198 5 3.527 5H.9c-.75 0-.9.347-.9.73c0 .682.89 4.07 4.145 8.551C6.315 17.341 9.37 19 12.153 19c1.669 0 1.875-.368 1.875-1.003v-2.313c0-.737.158-.884.687-.884c.39 0 1.057.192 2.615 1.667C19.11 18.216 19.403 19 20.405 19h2.625c.75 0 1.126-.368.91-1.096c-.238-.724-1.088-1.775-2.215-3.022c-.612-.71-1.53-1.475-1.809-1.858c-.389-.491-.278-.71 0-1.147c0 0 3.2-4.426 3.533-5.929"/></svg>';
+  var TG_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M9.04 15.51l-.38 5.32c.54 0 .78-.23 1.06-.51l2.55-2.44 5.28 3.87c.97.53 1.66.25 1.92-.9L23.9 3.8c.31-1.43-.52-1.99-1.46-1.64L1.7 10.36c-1.39.54-1.37 1.32-.24 1.67l5.03 1.57L18.8 6.9c.55-.36 1.05-.16.64.2L9.04 15.51z"/></svg>';
+  /* эмблема логотипа Max (max.ru), монохромная — как VK и Telegram */
+  var MAX_ICON = '<svg viewBox="0 0 1000 1000" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M508.211 878.328c-75.007 0-109.864-10.95-170.453-54.75-38.325 49.275-159.686 87.783-164.979 21.9 0-49.456-10.95-91.248-23.36-136.873-14.782-56.21-31.572-118.807-31.572-209.508 0-216.626 177.754-379.597 388.357-379.597 210.785 0 375.947 171.001 375.947 381.604.707 207.346-166.595 376.118-373.94 377.224m3.103-571.585c-102.564-5.292-182.499 65.7-200.201 177.024-14.6 92.162 11.315 204.398 33.397 210.238 10.585 2.555 37.23-18.98 53.837-35.587a189.8 189.8 0 0 0 92.71 33.032c106.273 5.112 197.08-75.794 204.215-181.95 4.154-106.382-77.67-196.486-183.958-202.574Z"/></svg>';
+
   /* Портретная колонка автора — общая для главной и разделов. */
   function authorAsideHtml() {
     var all = poems();
@@ -250,14 +256,13 @@
             'Случайный стих' +
           '</button>' +
           '<a class="btn ghost icon-btn" id="vkBtn" href="' + esc(a.links.vk) + '" target="_blank" rel="noopener" title="Паблик ВКонтакте" aria-label="Паблик ВКонтакте">' +
-            '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M23.45 5.948c.166-.546 0-.948-.795-.948H20.03c-.668 0-.976.347-1.143.73c0 0-1.335 3.196-3.226 5.272c-.612.602-.89.793-1.224.793c-.167 0-.418-.191-.418-.738V5.948c0-.656-.184-.948-.74-.948H9.151c-.417 0-.668.304-.668.593c0 .621.946.765 1.043 2.513v3.798c0 .833-.153.984-.487.984c-.89 0-3.055-3.211-4.34-6.885C4.45 5.288 4.198 5 3.527 5H.9c-.75 0-.9.347-.9.73c0 .682.89 4.07 4.145 8.551C6.315 17.341 9.37 19 12.153 19c1.669 0 1.875-.368 1.875-1.003v-2.313c0-.737.158-.884.687-.884c.39 0 1.057.192 2.615 1.667C19.11 18.216 19.403 19 20.405 19h2.625c.75 0 1.126-.368.91-1.096c-.238-.724-1.088-1.775-2.215-3.022c-.612-.71-1.53-1.475-1.809-1.858c-.389-.491-.278-.71 0-1.147c0 0 3.2-4.426 3.533-5.929"/></svg>' +
+            VK_ICON +
           '</a>' +
           '<a class="btn ghost icon-btn" id="tgBtn" href="' + esc(a.links.telegram) + '" target="_blank" rel="noopener" title="Телеграм-канал автора" aria-label="Телеграм-канал автора">' +
-            '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M9.04 15.51l-.38 5.32c.54 0 .78-.23 1.06-.51l2.55-2.44 5.28 3.87c.97.53 1.66.25 1.92-.9L23.9 3.8c.31-1.43-.52-1.99-1.46-1.64L1.7 10.36c-1.39.54-1.37 1.32-.24 1.67l5.03 1.57L18.8 6.9c.55-.36 1.05-.16.64.2L9.04 15.51z"/></svg>' +
+            TG_ICON +
           '</a>' +
           '<a class="btn ghost icon-btn" id="maxBtn" href="' + esc(a.links.max) + '" target="_blank" rel="noopener" title="Канал автора в Max" aria-label="Канал автора в Max">' +
-            /* эмблема логотипа Max (max.ru), монохромная — как VK и Telegram */
-            '<svg viewBox="0 0 1000 1000" width="18" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M508.211 878.328c-75.007 0-109.864-10.95-170.453-54.75-38.325 49.275-159.686 87.783-164.979 21.9 0-49.456-10.95-91.248-23.36-136.873-14.782-56.21-31.572-118.807-31.572-209.508 0-216.626 177.754-379.597 388.357-379.597 210.785 0 375.947 171.001 375.947 381.604.707 207.346-166.595 376.118-373.94 377.224m3.103-571.585c-102.564-5.292-182.499 65.7-200.201 177.024-14.6 92.162 11.315 204.398 33.397 210.238 10.585 2.555 37.23-18.98 53.837-35.587a189.8 189.8 0 0 0 92.71 33.032c106.273 5.112 197.08-75.794 204.215-181.95 4.154-106.382-77.67-196.486-183.958-202.574Z"/></svg>' +
+            MAX_ICON +
           '</a>' +
         '</div>' +
       '</aside>';
@@ -279,104 +284,126 @@
       (footer ? footer.offsetHeight : 0) + 20 + "px";
   }
 
+  /* ── Умные ссылки мессенджеров ─────────────────────────── */
+  /* Общие для кнопок портретной колонки и иконок в подвале. */
+
+  /* Max: сначала пробуем установленное приложение через max://, при неудаче
+     отдаём веб-версию max.ru (join-ссылка канала). */
+  function maxSmart(e) {
+    var a = window.AUTHOR;
+    var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    var url = a.links.max.replace(/^https?:\/\//, "max://");
+    e.preventDefault();
+    var wentAway = false; // страница ушла в фон — значит, приложение открылось
+    document.addEventListener("visibilitychange", function onHide() {
+      if (document.hidden) wentAway = true;
+      document.removeEventListener("visibilitychange", onHide);
+    });
+    /* На десктопе при запуске приложения или показе диалога протокола
+       окно теряет фокус — это тоже считаем «приложение открылось». */
+    window.addEventListener("blur", function onBlur() {
+      wentAway = true;
+      window.removeEventListener("blur", onBlur);
+    });
+    if (coarse) {
+      var f = document.createElement("iframe");
+      f.style.display = "none";
+      f.src = url;
+      document.body.appendChild(f);
+      setTimeout(function () { f.remove(); }, 2000);
+    } else {
+      window.location.href = url;
+    }
+    setTimeout(function () {
+      if (!wentAway) window.open(a.links.max, "_blank");
+    }, coarse ? 1500 : 2000);
+  }
+
+  /* Telegram: сначала tg://, при неудаче — веб-версия t.me
+     (веб-страница t.me может не открываться). */
+  function tgSmart(e) {
+    var a = window.AUTHOR;
+    var user = a.links.telegram.replace(/^https?:\/\/t\.me\//, "");
+    var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    var url = "tg://resolve?domain=" + user;
+    e.preventDefault();
+    var wentAway = false; // страница ушла в фон — значит, приложение открылось
+    document.addEventListener("visibilitychange", function onHide() {
+      if (document.hidden) wentAway = true;
+      document.removeEventListener("visibilitychange", onHide);
+    });
+    /* На десктопе при запуске приложения или показе диалога протокола
+       окно теряет фокус — это тоже считаем «приложение открылось». */
+    window.addEventListener("blur", function onBlur() {
+      wentAway = true;
+      window.removeEventListener("blur", onBlur);
+    });
+    if (coarse) {
+      var f = document.createElement("iframe");
+      f.style.display = "none";
+      f.src = url;
+      document.body.appendChild(f);
+      setTimeout(function () { f.remove(); }, 2000);
+    } else {
+      window.location.href = url;
+    }
+    setTimeout(function () {
+      if (!wentAway) window.open(a.links.telegram, "_blank");
+    }, coarse ? 1500 : 2000);
+  }
+
+  /* VK: на сенсорных устройствах сначала пробуем приложение через vk://,
+     при неудаче — веб-версию. На десктопе — обычный переход по ссылке. */
+  function vkSmart(e) {
+    var a = window.AUTHOR;
+    var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    if (!coarse) return;
+    e.preventDefault();
+    /* deep link VK-приложения повторяет путь веб-адреса;
+       vk.com — основной домен, который понимает приложение */
+    var deeplink = a.links.vk.replace(/^https:\/\/vk\.(ru|com)\//, "vk://vk.com/");
+    var wentAway = false; // страница ушла в фон — значит, приложение открылось
+    document.addEventListener("visibilitychange", function onHide() {
+      if (document.hidden) wentAway = true;
+      document.removeEventListener("visibilitychange", onHide);
+    });
+    var f = document.createElement("iframe");
+    f.style.display = "none";
+    f.src = deeplink;
+    document.body.appendChild(f);
+    setTimeout(function () { f.remove(); }, 2000);
+    setTimeout(function () {
+      if (!wentAway) window.open(a.links.vk, "_blank");
+    }, 1500);
+  }
+
   /* Обработчики кнопок портретной колонки (вызывается после каждого рендера). */
   function bindAuthorAside() {
-    var a = window.AUTHOR;
     var randomBtn = document.getElementById("randomBtn");
     if (randomBtn) randomBtn.addEventListener("click", gotoRandomPoem);
-    /* Сначала пробуем установленное приложение через max://, при неудаче
-       отдаём веб-версию max.ru (join-ссылка канала). */
     var maxBtn = document.getElementById("maxBtn");
-    if (maxBtn) {
-      maxBtn.addEventListener("click", function (e) {
-        var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-        var url = a.links.max.replace(/^https?:\/\//, "max://");
-        e.preventDefault();
-        var wentAway = false; // страница ушла в фон — значит, приложение открылось
-        document.addEventListener("visibilitychange", function onHide() {
-          if (document.hidden) wentAway = true;
-          document.removeEventListener("visibilitychange", onHide);
-        });
-        /* На десктопе при запуске приложения или показе диалога протокола
-           окно теряет фокус — это тоже считаем «приложение открылось». */
-        window.addEventListener("blur", function onBlur() {
-          wentAway = true;
-          window.removeEventListener("blur", onBlur);
-        });
-        if (coarse) {
-          var f = document.createElement("iframe");
-          f.style.display = "none";
-          f.src = url;
-          document.body.appendChild(f);
-          setTimeout(function () { f.remove(); }, 2000);
-        } else {
-          window.location.href = url;
-        }
-        setTimeout(function () {
-          if (!wentAway) window.open(a.links.max, "_blank");
-        }, coarse ? 1500 : 2000);
-      });
-    }
-    /* Сначала пробуем установленное приложение через tg://, при неудаче
-       отдаём веб-версию t.me (веб-страница t.me может не открываться). */
+    if (maxBtn) maxBtn.addEventListener("click", maxSmart);
     var tgBtn = document.getElementById("tgBtn");
-    if (tgBtn) {
-      tgBtn.addEventListener("click", function (e) {
-        var user = a.links.telegram.replace(/^https?:\/\/t\.me\//, "");
-        var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-        var url = "tg://resolve?domain=" + user;
-        e.preventDefault();
-        var wentAway = false; // страница ушла в фон — значит, приложение открылось
-        document.addEventListener("visibilitychange", function onHide() {
-          if (document.hidden) wentAway = true;
-          document.removeEventListener("visibilitychange", onHide);
-        });
-        /* На десктопе при запуске приложения или показе диалога протокола
-           окно теряет фокус — это тоже считаем «приложение открылось». */
-        window.addEventListener("blur", function onBlur() {
-          wentAway = true;
-          window.removeEventListener("blur", onBlur);
-        });
-        if (coarse) {
-          var f = document.createElement("iframe");
-          f.style.display = "none";
-          f.src = url;
-          document.body.appendChild(f);
-          setTimeout(function () { f.remove(); }, 2000);
-        } else {
-          window.location.href = url;
-        }
-        setTimeout(function () {
-          if (!wentAway) window.open(a.links.telegram, "_blank");
-        }, coarse ? 1500 : 2000);
-      });
-    }
-    /* VK: на сенсорных устройствах сначала пробуем приложение через vk://,
-       при неудаче — веб-версию. На десктопе — обычный переход по ссылке. */
+    if (tgBtn) tgBtn.addEventListener("click", tgSmart);
     var vkBtn = document.getElementById("vkBtn");
-    if (vkBtn) {
-      vkBtn.addEventListener("click", function (e) {
-        var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-        if (!coarse) return;
-        e.preventDefault();
-        /* deep link VK-приложения повторяет путь веб-адреса;
-           vk.com — основной домен, который понимает приложение */
-        var deeplink = a.links.vk.replace(/^https:\/\/vk\.(ru|com)\//, "vk://vk.com/");
-        var wentAway = false; // страница ушла в фон — значит, приложение открылось
-        document.addEventListener("visibilitychange", function onHide() {
-          if (document.hidden) wentAway = true;
-          document.removeEventListener("visibilitychange", onHide);
-        });
-        var f = document.createElement("iframe");
-        f.style.display = "none";
-        f.src = deeplink;
-        document.body.appendChild(f);
-        setTimeout(function () { f.remove(); }, 2000);
-        setTimeout(function () {
-          if (!wentAway) window.open(a.links.vk, "_blank");
-        }, 1500);
-      });
-    }
+    if (vkBtn) vkBtn.addEventListener("click", vkSmart);
+  }
+
+  /* Подвал: иконки каналов — одни и те же на всех страницах, включая
+     статические poem/<id>.html; ссылки и поведение — как у кнопок-асайда. */
+  function renderFootChannels() {
+    var box = document.getElementById("footChannels");
+    if (!box) return;
+    var a = window.AUTHOR;
+    box.innerHTML =
+      '<span class="foot-label">Каналы автора:</span>' +
+      '<a class="foot-ic" href="' + esc(a.links.vk) + '" target="_blank" rel="noopener" title="Паблик ВКонтакте" aria-label="Паблик ВКонтакте">' + VK_ICON + '</a>' +
+      '<a class="foot-ic" href="' + esc(a.links.telegram) + '" target="_blank" rel="noopener" title="Телеграм-канал автора" aria-label="Телеграм-канал автора">' + TG_ICON + '</a>' +
+      '<a class="foot-ic" href="' + esc(a.links.max) + '" target="_blank" rel="noopener" title="Канал автора в Max" aria-label="Канал автора в Max">' + MAX_ICON + '</a>';
+    var links = box.querySelectorAll(".foot-ic");
+    links[0].addEventListener("click", vkSmart);
+    links[1].addEventListener("click", tgSmart);
+    links[2].addEventListener("click", maxSmart);
   }
 
   function renderHome(params) {
@@ -1248,6 +1275,7 @@
   }
 
   window.addEventListener("hashchange", route);
+  renderFootChannels();
   route();
 
   /* Логотип: если мы уже на «#home», хеш не меняется и route не сработает —

@@ -586,6 +586,13 @@ footer.site {
   background: var(--card); border-top: 1px solid var(--line);
   color: var(--muted); font-size: 14px; padding: 28px 0 42px;
 }
+/* иконки каналов: те же инлайн-SVG, что у кнопок-асайда, но чуть мельче
+   и в приглушённом цвете; ссылки и умное поведение общие с кнопками */
+.foot-channels { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.foot-label { margin-right: 2px; }
+.foot-ic { color: var(--muted); display: inline-flex; padding: 2px; }
+.foot-ic svg { display: block; width: 16px; height: 16px; }
+.foot-ic:hover { color: var(--accent-dark); }
 /* на мобильных — сокращённая формулировка копирайта в одну строку */
 .copy-short { display: none; }
 
