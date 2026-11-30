@@ -595,6 +595,18 @@ footer.site {
 .foot-ic:hover { color: var(--accent-dark); }
 /* на мобильных — сокращённая формулировка копирайта в одну строку */
 .copy-short { display: none; }
+/* десктоп (>640px): футер в одну строку — копирайт слева, «Каналы автора»
+   с иконками справа (на странице стиха — под правой кнопкой
+   «Случайный стих»; одинаково на всех страницах). На мобильных (≤640px)
+   — как раньше: каналы отдельной строкой над копирайтом. Разметка футера
+   одна и та же, порядок блоков не меняется — только раскладка */
+@media (min-width: 641px) {
+  footer.site { padding: 18px 0 22px; }
+  footer.site .wrap {
+    display: flex; align-items: center; flex-wrap: wrap; row-gap: 8px;
+  }
+  .foot-channels { order: 3; margin-bottom: 0; margin-left: auto; }
+}
 
 /* ── Мобильные устройства ──────────────── */
 @media (max-width: 980px) {
