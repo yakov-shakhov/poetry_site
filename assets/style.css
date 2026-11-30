@@ -605,7 +605,15 @@ footer.site {
   footer.site .wrap {
     display: flex; align-items: center; flex-wrap: wrap; row-gap: 8px;
   }
-  .foot-channels { order: 3; margin-bottom: 0; margin-left: auto; }
+  /* иконки — по правому краю, но не шире 760-пиксельной колонки страницы
+     стиха: крайняя (Max) заканчивается там же, где кнопка «Случайный стих»
+     в .poem-actions (та же 760px-колонка, .page-center). Отступ равен
+     (ширина футера − 760) / 2; 100% здесь — контентная ширина футера,
+     без его паддингов 2×32px, поэтому 760 − 64 = 696 */
+  .foot-channels {
+    order: 3; margin-bottom: 0; margin-left: auto;
+    margin-right: max(0px, calc((100% - 696px) / 2));
+  }
 }
 
 /* ── Мобильные устройства ──────────────── */
