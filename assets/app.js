@@ -610,8 +610,10 @@
   /* ── Книжное оформление текста стиха (по мотивам вёрстки book_8) ──
      Подзаголовок «/ … /», эпиграф, подпись «дата, город», сноски
      «_____ / * …», стрелка «->». Распознавание хвоста — порт split_meta
-     из build_book_v7.py (та же логика в scripts/generate_pages.py). */
-  var EPIGRAPH_TITLES = { "Есенину": 1, "Хокку. Стилизация": 1 };
+     из build_book_v7.py (та же логика в scripts/generate_pages.py).
+     Эпиграф — у стихов с полем epigraph:true в data/poems.js
+     (заводится полем «Эпиграф» в admin.html); строки эпиграфа — начало
+     text до первой пустой строки (после подзаголовков «/ … /»). */
   var POEM_DATE_RE = new RegExp(
     "^(\\d{1,2}[-–—.]\\d{1,2}[-–—.]\\d{2,4}" +
     "|\\d{1,2}\\.\\d{1,2}\\.\\d{2,4}" +
@@ -684,9 +686,9 @@
     if (extraFoot) {
       sp.meta.push({ kind: "f", lines: [extraFoot] });
     }
-    /* эпиграф: строки до первой пустой */
+    /* эпиграф: строки до первой пустой (у стихов с полем epigraph) */
     var epi = [];
-    if (EPIGRAPH_TITLES[p.title]) {
+    if (p.epigraph) {
       while (lines.length && !lines[0].trim()) lines.shift();
       while (lines.length && lines[0].trim()) epi.push(lines.shift());
       while (lines.length && !lines[0].trim()) lines.shift();

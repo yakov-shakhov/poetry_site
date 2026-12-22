@@ -155,6 +155,14 @@
             <input type="text" name="date" placeholder="14.02.2021">
             <label class="req">Текст</label>
             <textarea name="text"></textarea>
+            <label>Эпиграф <span class="amuted">(необязательно; встанет в начале стиха,
+              прижато вправо — как у «Есенину», «Хокку. Стилизации», «Великана»)</span></label>
+            <textarea name="epigraph" class="small"
+              placeholder="Цитата и/или её автор — каждая строка отдельно"></textarea>
+            <label>Примечание <span class="amuted">(необязательно; сноска внизу страницы:
+              «* … (прим. авт.)»)</span></label>
+            <textarea name="note" class="small"
+              placeholder="Например: в соавторстве с ИИ"></textarea>
             <div class="arow">
               <button type="submit" class="btn" id="poemSaveBtn">Добавить</button>
               <button type="button" class="btn ghost" id="poemResetBtn" hidden>Отменить правку</button>
@@ -661,6 +669,56 @@
     /* ── СТИХИ ───────────────────────────────────────────────────── */
     var poemForm = $("poemForm");
     liveClear(poemForm);
+
+    /* ── Эпиграф и примечание: выделение из text и сборка обратно ──
+       Эпиграф — у стихов с полем epigraph:true (в data/poems.js): строки
+       text до первой пустой строки, после ведущих подзаголовков «/ … /».
+       Примечание — сноска «(прим. авт.)»: в text это хвост
+       «______________________\n* текст» либо ведущая строка
+       «/ в соавторстве … /»; при сохранении унифицируется к хвостовой
+       сноске (на сайте она рендерится так же, как «в соавторстве»). */
+    function parsePoemDecor(text, hasEpigraph) {
+      var lines = String(text || "").replace(/\r\n/g, "\n").split("\n");
+      var subs = [];
+      while (lines.length && /^\/(.*)\/$/.test(lines[0].trim())) subs.push(lines.shift());
+      var epi = [];
+      if (hasEpigraph) {
+        while (lines.length && !lines[0].trim()) lines.shift();
+        while (lines.length && lines[0].trim()) epi.push(lines.shift());
+        while (lines.length && !lines[0].trim()) lines.shift();
+      }
+      var note = "";
+      var i = lines.length;
+      while (i > 0 && !lines[i - 1].trim()) i--;
+      if (i >= 2 && /^_{3,}$/.test(lines[i - 2].trim()) &&
+          lines[i - 1].trim().charAt(0) === "*") {
+        note = lines[i - 1].trim().slice(1).trim();
+        lines = lines.slice(0, i - 2);
+      }
+      if (!note && subs.length &&
+          /^в соавторстве/i.test(subs[0].trim().replace(/^\/(.*)\/$/, "$1").trim())) {
+        note = subs[0].trim().replace(/^\/(.*)\/$/, "$1").trim();
+        subs = subs.slice(1);
+      }
+      return { subs: subs, epi: epi, body: lines, note: note };
+    }
+
+    function buildPoemText(d, epiVal, noteVal) {
+      var epi = String(epiVal || "").replace(/\r\n/g, "\n").replace(/\s+$/, "")
+        .split("\n").filter(function (l) { return l.trim(); });
+      var body = d.body.slice();
+      while (body.length && !body[0].trim()) body.shift();
+      while (body.length && !body[body.length - 1].trim()) body.pop();
+      var blocks = [];
+      if (d.subs.length) blocks.push(d.subs.join("\n"));
+      if (epi.length) blocks.push(epi.join("\n"));
+      if (body.length) blocks.push(body.join("\n"));
+      if (String(noteVal || "").trim()) {
+        blocks.push("______________________\n* " + String(noteVal).trim());
+      }
+      return blocks.join("\n\n");
+    }
+
     var POEM_PAGE = 50;
     var poemLimit = POEM_PAGE;
     function renderPoems() {
@@ -720,7 +778,11 @@
       poemForm.elements.title.value = p.title || "";
       poemForm.elements.genre.value = p.genre || "";
       poemForm.elements.date.value = String(p.date || "").replace(/\s+\d{2}:\d{2}$/, "");
-      poemForm.elements.text.value = p.text || "";
+      /* эпиграф/примечание вынимаются из text в свои поля (см. выше) */
+      var dec = parsePoemDecor(p.text, !!p.epigraph);
+      poemForm.elements.text.value = dec.subs.concat(dec.body).join("\n").trim();
+      poemForm.elements.epigraph.value = dec.epi.join("\n");
+      poemForm.elements.note.value = dec.note;
       $("poemFormTitle").textContent = "Правка: " + (p.title || p.id);
       $("poemSaveBtn").textContent = "Сохранить";
       $("poemResetBtn").hidden = false;
@@ -748,13 +810,22 @@
       bad = requireField(poemForm.elements.text, "Текст пуст.", bad);
       if (bad) { failForm(poemForm, btn); return; }
       var isNew = !poemForm.elements.id.value;
+      /* эпиграф/примечание из своих полей вписываются в text
+         (эпиграф — в начало после подзаголовков, примечание — сноской
+         в самый конец); поле epigraph:true заводится при непустом эпиграфе.
+         «Текст» уже без эпиграфа/примечания (они вынуты в editPoem), поэтому
+         parsePoemDecor вызывается с hasEpigraph=false — иначе первая строфа
+         была бы принята за эпиграф. */
+      var dec = parsePoemDecor(poemForm.elements.text.value, false);
       var rec = {
         id: poemForm.elements.id.value,
         title: poemForm.elements.title.value.trim(),
         genre: poemForm.elements.genre.value.trim(),
         date: normDatePoem(poemForm.elements.date.value),
-        text: poemForm.elements.text.value.replace(/\r\n/g, "\n").trim()
+        text: buildPoemText(dec, poemForm.elements.epigraph.value,
+                            poemForm.elements.note.value).trim()
       };
+      if (String(poemForm.elements.epigraph.value || "").trim()) rec.epigraph = true;
       if (!rec.title || !rec.text) { status("Заполните название и текст.", true); flashBtn(btn, false); return; }
       if (!rec.id) { // новый стих
         var d = /^(\d{2})\.(\d{2})\.(\d{4})/.exec(rec.date || "");

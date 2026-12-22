@@ -103,8 +103,10 @@ def make_snippet(text, limit=160):
 # ── Книжное оформление текста стиха (по мотивам вёрстки book_8).
 #    Точный порт poemDecor() из app.js: подзаголовок «/ … /», эпиграф,
 #    подпись «дата, город», сноски «_____ / * …», стрелка «->». ──
+#    Эпиграф — у стихов с полем epigraph:true в data/poems.js (поле
+#    «Эпиграф» в admin.html); строки эпиграфа — начало text до первой
+#    пустой строки (после подзаголовков «/ … /»).
 
-EPIGRAPH_TITLES = {"Есенину", "Хокку. Стилизация"}
 POEM_DATE_RE = re.compile(
     r"^(\d{1,2}[-–—.]\d{1,2}[-–—.]\d{2,4}"
     r"|\d{1,2}\.\d{1,2}\.\d{2,4}"
@@ -175,7 +177,7 @@ def poem_decor(p):
     if extra_foot:
         meta.append({"kind": "f", "lines": [extra_foot]})
     epi = []
-    if p.get("title") in EPIGRAPH_TITLES:
+    if p.get("epigraph"):
         while lines and not lines[0].strip():
             lines.pop(0)
         while lines and lines[0].strip():
