@@ -1,5 +1,15 @@
 window.AUDIOS = [
  {
+  "id": "korabl",
+  "title": "Корабль",
+  "reader": "читает автор",
+  "date": "26.12.2026",
+  "desc": "",
+  "vk": "",
+  "src": "https://yakovshakhov.ru/assets/audio/korabl.mp3",
+  "poem": "2016_10_08_7357"
+ },
+ {
   "id": "novorossiya-prosnis",
   "title": "Новороссия, проснись",
   "reader": "читает автор",
