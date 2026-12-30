@@ -1,5 +1,15 @@
 window.AUDIOS = [
  {
+  "id": "kapuchino",
+  "title": "Капучино",
+  "reader": "читает автор",
+  "date": "31.12.2026",
+  "desc": "",
+  "vk": "",
+  "src": "https://yakovshakhov.ru/assets/audio/kapuchino.mp3",
+  "poem": "2017_04_09_5256"
+ },
+ {
   "id": "korabl",
   "title": "Корабль",
   "reader": "читает автор",
